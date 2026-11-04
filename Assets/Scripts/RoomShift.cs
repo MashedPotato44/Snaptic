@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 
@@ -67,7 +68,7 @@ public class RoomShift : MonoBehaviour
             roomCol.enabled = false;
         }
 
-
+        /*
 
         if (player.roomShiftFlag && currentRoomCol == Mathf.RoundToInt(roomManager.playerPos.x / roomManager.roomSize) && currentRoomRow == Mathf.RoundToInt(roomManager.playerPos.y / roomManager.roomSize))
         {
@@ -102,6 +103,47 @@ public class RoomShift : MonoBehaviour
                 roomManager.playerPos.y = yPos;
                 roomManager.roomGrid[currentRoomCol, currentRoomRow] = this;
             }
+        }
+    }
+
+    */
+        if (player.roomShiftStart && currentRoomCol == Mathf.RoundToInt(roomManager.playerPos.x / roomManager.roomSize) && currentRoomRow == Mathf.RoundToInt(roomManager.playerPos.y / roomManager.roomSize))
+        {
+            player.cameraMoveFlag = true;
+            player.cameraMoveStart = true;
+            player.roomShiftStart = false;
+            startPos = transform.position;
+            xPos = transform.position.x + (snapMarker.wallSide.x * roomManager.roomSize);
+            yPos = transform.position.y + (snapMarker.wallSide.y * roomManager.roomSize);
+            cam.targetX = xPos;
+            cam.targetY = yPos;
+            targetPos = new Vector3(xPos, yPos, transform.position.z);
+            StartCoroutine(MoveRoom(targetPos));
+
+
+        }
+
+    IEnumerator MoveRoom(Vector3 target)
+    {
+        while (transformRatio < 1)
+        {
+            timePassed += Time.deltaTime;
+            transformRatio = ExpMove(timePassed);
+            target = new Vector3(xPos, yPos, transform.position.z);
+            transform.position = Vector3.Lerp(startPos, targetPos, transformRatio);
+            yield return null;
+        }
+
+        player.roomShiftFlag = false;
+        timePassed = 0f;
+        transform.position = target;
+        startPos = target;
+        roomManager.roomGrid[currentRoomCol, currentRoomRow] = null;
+        currentRoomCol = Mathf.RoundToInt(transform.position.x / roomManager.roomSize);
+        currentRoomRow = Mathf.RoundToInt(transform.position.y / roomManager.roomSize);
+        roomManager.playerPos.x = xPos;
+        roomManager.playerPos.y = yPos;
+        roomManager.roomGrid[currentRoomCol, currentRoomRow] = this;
         }
     }
 
