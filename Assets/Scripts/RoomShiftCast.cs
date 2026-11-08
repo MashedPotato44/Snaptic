@@ -41,7 +41,7 @@ public class RoomShiftCast : MonoBehaviour
             }
             transform.SetParent(roomManager.roomGrid[Mathf.RoundToInt(roomManager.playerPos.x / roomManager.roomSize), Mathf.RoundToInt(roomManager.playerPos.y / roomManager.roomSize)].transform);
             endPoint = transform.localPosition + new Vector3((-snapMarker.wallSide.x * hits[0].distance)+(snapMarker.wallSide.x * skinMult), (-snapMarker.wallSide.y * hits[0].distance) + (snapMarker.wallSide.y * skinMult), transform.localPosition.z);
-            Debug.Log(transform.localPosition + " " + endPoint);
+            //Debug.Log(transform.localPosition + " " + endPoint);
         }
 
         if (player.roomShiftFlag)

@@ -65,11 +65,15 @@ public class PlayerController : MonoBehaviour
     public bool roomShiftStart = false;
     public bool castStart = false;
 
+
+
     private InputAction move;
     private InputAction jump;
     private InputAction snap;
 
     public bool isLocked = false;
+
+    public Vector2 movingRoom;
     private void Awake()
     {
         playerControls = new PlayerInputActions();
@@ -261,6 +265,7 @@ public class PlayerController : MonoBehaviour
             roomShiftStart = true;
             roomShiftFlag = true;
             castStart = true;
+            movingRoom = roomManager.playerPos;
         }
 
         else if (snapReady)

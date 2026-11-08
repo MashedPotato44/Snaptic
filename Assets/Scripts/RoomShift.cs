@@ -34,8 +34,8 @@ public class RoomShift : MonoBehaviour
 
     private void Start()
     {
-        //currentRoomCol = Mathf.RoundToInt(transform.position.x / roomManager.roomSize);
-        //currentRoomRow = Mathf.RoundToInt(transform.position.y / roomManager.roomSize);
+        currentRoomCol = Mathf.RoundToInt(transform.position.x / roomManager.roomSize);
+        currentRoomRow = Mathf.RoundToInt(transform.position.y / roomManager.roomSize);
         //roomManager.roomGrid[currentRoomCol, currentRoomRow] = true;
     }
 
@@ -107,19 +107,42 @@ public class RoomShift : MonoBehaviour
     }
 
     */
-        if (player.roomShiftStart && currentRoomCol == Mathf.RoundToInt(roomManager.playerPos.x / roomManager.roomSize) && currentRoomRow == Mathf.RoundToInt(roomManager.playerPos.y / roomManager.roomSize))
+        if (player.roomShiftStart && 
+            currentRoomCol == Mathf.RoundToInt(player.movingRoom.x/ roomManager.roomSize) && 
+            currentRoomRow == Mathf.RoundToInt(player.movingRoom.y / roomManager.roomSize))
         {
             player.cameraMoveFlag = true;
             player.cameraMoveStart = true;
             player.roomShiftStart = false;
-            startPos = transform.position;
-            xPos = transform.position.x + (snapMarker.wallSide.x * roomManager.roomSize);
-            yPos = transform.position.y + (snapMarker.wallSide.y * roomManager.roomSize);
-            cam.targetX = xPos;
-            cam.targetY = yPos;
-            targetPos = new Vector3(xPos, yPos, transform.position.z);
-            StartCoroutine(MoveRoom(targetPos));
 
+            if (Mathf.RoundToInt(snapMarker.wallSide.x) + currentRoomCol < roomManager.gridSize &&
+                Mathf.RoundToInt(snapMarker.wallSide.y) + currentRoomRow < roomManager.gridSize &&
+                Mathf.RoundToInt(snapMarker.wallSide.x) + currentRoomCol >= 0 &&
+                Mathf.RoundToInt(snapMarker.wallSide.y) + currentRoomRow >= 0)
+
+                if (roomManager.roomGrid[Mathf.RoundToInt(snapMarker.wallSide.x) + currentRoomCol, Mathf.RoundToInt(snapMarker.wallSide.y) + currentRoomRow] == null)
+                {
+                    startPos = transform.position;
+                    xPos = transform.position.x + (snapMarker.wallSide.x * roomManager.roomSize);
+                    yPos = transform.position.y + (snapMarker.wallSide.y * roomManager.roomSize);
+                    cam.targetX = xPos;
+                    cam.targetY = yPos;
+                    targetPos = new Vector3(xPos, yPos, transform.position.z);
+                    StartCoroutine(MoveRoom(targetPos));
+                }
+
+                else
+                {
+                    player.movingRoom.x = player.movingRoom.x + (snapMarker.wallSide.x * roomManager.roomSize);
+                    player.movingRoom.y = player.movingRoom.y + (snapMarker.wallSide.y * roomManager.roomSize);
+                    player.roomShiftStart = true;
+                    Debug.Log(player.movingRoom);
+                }
+
+            else
+            {
+                StartCoroutine(RoomShake());
+            }
 
         }
 
@@ -145,6 +168,12 @@ public class RoomShift : MonoBehaviour
         roomManager.playerPos.y = yPos;
         roomManager.roomGrid[currentRoomCol, currentRoomRow] = this;
         }
+    }
+
+    IEnumerator RoomShake()
+    {
+        player.roomShiftFlag = false;
+        yield return null;
     }
 
     private float ExpMove(float x) //exponential camera

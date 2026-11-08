@@ -64,7 +64,7 @@ public class RoomManager : MonoBehaviour
                 }
             }
         }
-        Debug.Log(roomGrid[0,0] + "," + roomGrid[1, 0] + "," + roomGrid[2, 0] + "," + roomGrid[0, 1] + "," + roomGrid[1, 1] + "," + roomGrid[2, 1] + "," + roomGrid[0, 2] + "," + roomGrid[1, 2] + "," + roomGrid[2, 2]);
+        //Debug.Log(roomGrid[0,0] + "," + roomGrid[1, 0] + "," + roomGrid[2, 0] + "," + roomGrid[0, 1] + "," + roomGrid[1, 1] + "," + roomGrid[2, 1] + "," + roomGrid[0, 2] + "," + roomGrid[1, 2] + "," + roomGrid[2, 2]);
     }
 
 }
