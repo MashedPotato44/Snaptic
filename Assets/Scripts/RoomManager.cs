@@ -11,6 +11,7 @@ public class RoomManager : MonoBehaviour
     public RoomShift[,] roomGrid;
     public Vector2 playerPos;
     public int fallCounter = 0;
+    public RoomShift movingRoom;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
@@ -40,11 +41,11 @@ public class RoomManager : MonoBehaviour
 
         for (int row = 1; row < gridSize; row++)
         {
-            for (int col = 0; col < gridSize; col++)
+            for (int col = 0; col < gridSize; col++) //checks every room
             {
-                if (roomGrid[col, row - 1] == null && roomGrid[col, row] != null)
+                if (roomGrid[col, row - 1] == null && roomGrid[col, row] != null) //checks if room is floating over nothing
                 {
-                    for (int i = row - 1; i >= 0; i--)
+                    for (int i = row - 1; i >= 0; i--)  //counts numbers of spaces below it
                     {
                         if (roomGrid[col, i] == null)
                         {

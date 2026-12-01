@@ -2682,7 +2682,7 @@ CompositeCollider2D:
   m_Offset: {x: 0, y: 0}
   m_GeometryType: 0
   m_GenerationType: 0
-  m_EdgeRadius: 0.03
+  m_EdgeRadius: 0.04
   m_ColliderPaths:
   - m_Collider: {fileID: 2208929113559061657}
     m_ColliderPaths:
@@ -2922,6 +2922,8 @@ MonoBehaviour:
   roomFallFlag: 0
   roomFallStart: 0
   fallDist: 0
+  fallOldCol: 0
+  fallOldRow: 0
 --- !u!114 &1250435718033620153
 MonoBehaviour:
   m_ObjectHideFlags: 0

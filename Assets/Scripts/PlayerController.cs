@@ -74,6 +74,8 @@ public class PlayerController : MonoBehaviour
     public bool isLocked = false;
 
     public Vector2 movingRoom;
+
+    public event System.Action SnapStart;
     private void Awake()
     {
         playerControls = new PlayerInputActions();
@@ -260,11 +262,12 @@ public class PlayerController : MonoBehaviour
     private void SnapReleased(InputAction.CallbackContext context)
     {
 
-        if (snapPrimed && bigSnapTimer < 0)
+        if (snapPrimed && bigSnapTimer < 0) //executes when big snap is confirmed
         {
             roomShiftStart = true;
             roomShiftFlag = true;
-            castStart = true;
+            //castStart = true;
+            SnapStart?.Invoke();
             movingRoom = roomManager.playerPos;
         }
 

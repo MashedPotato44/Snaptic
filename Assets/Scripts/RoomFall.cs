@@ -13,36 +13,13 @@ public class RoomFall : MonoBehaviour
     private float timePassed = 0f;
     private float gravity = 10f;
     
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-
-    /*
-        // Update is called once per frame
-        void Update()
-        {
-            if (roomInfo.roomFallFlag)
-                if (roomInfo.roomFallStart)
-                {
-                    roomInfo.roomFallStart = false;
-                    roomManager.roomGrid[roomInfo.currentRoomCol, roomInfo.currentRoomRow] = roomInfo;
-                    roomManager.roomGrid[roomInfo.fallOldCol, roomInfo.fallOldRow] = null;
-                }
-
-            if (roomInfo.roomFallFlag)
-            {
-                roomInfo.roomFallFlag = false;
-
-                Debug.Log("Room landing in " + roomInfo.currentRoomCol + " " + roomInfo.currentRoomRow + " by falling " + roomInfo.fallDist);
-            }
-
-        }
-    */
     private void Update()
     {
         if (roomInfo.roomFallStart)
         {
             roomInfo.roomFallStart = false;
             roomManager.roomGrid[roomInfo.currentRoomCol, roomInfo.currentRoomRow] = roomInfo;
-            roomManager.roomGrid[roomInfo.fallOldCol, roomInfo.fallOldRow] = null;
+            roomManager.roomGrid[roomInfo.fallOldCol, roomInfo.fallOldRow] = null; //makes rooms old position null
             startingPoint = transform.position;
             landingPoint = new Vector3(roomInfo.currentRoomCol * roomManager.roomSize, roomInfo.currentRoomRow * roomManager.roomSize, transform.position.z);
             StartCoroutine(FallRoom(landingPoint));
@@ -65,8 +42,8 @@ public class RoomFall : MonoBehaviour
         transform.position = target;
         timePassed = 0f;
         startingPoint = landingPoint;
-        roomInfo.currentRoomCol = Mathf.RoundToInt(transform.position.x / roomManager.roomSize);
-        roomInfo.currentRoomRow = Mathf.RoundToInt(transform.position.y / roomManager.roomSize);
+        roomInfo.currentRoomCol = Mathf.RoundToInt(transform.position.x / roomManager.roomSize); //assigns the rooms new position x
+        roomInfo.currentRoomRow = Mathf.RoundToInt(transform.position.y / roomManager.roomSize); //assigns the rooms new position y
     }
     private float GravityMove(float x)
     {

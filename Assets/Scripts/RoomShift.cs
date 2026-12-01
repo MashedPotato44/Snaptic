@@ -42,9 +42,8 @@ public class RoomShift : MonoBehaviour
     void Update()
     {
         if (!player.roomShiftFlag)
-            if ((currentRoomCol != Mathf.RoundToInt(roomManager.playerPos.x / roomManager.roomSize)) || (currentRoomRow != Mathf.RoundToInt(roomManager.playerPos.y / roomManager.roomSize)))
+            if ((currentRoomCol != Mathf.RoundToInt(roomManager.playerPos.x / roomManager.roomSize)) || (currentRoomRow != Mathf.RoundToInt(roomManager.playerPos.y / roomManager.roomSize))) //removes  all wall colliders in rooms the players isnt in and adds their room colliders
             {
-                //Debug.Log(currentRoomCol + " " + currentRoomRow);
                 wallUp.enabled = false;
                 wallLeft.enabled = false;
                 wallRight.enabled = false;
@@ -59,7 +58,7 @@ public class RoomShift : MonoBehaviour
                 wallDown.enabled = true;
                 roomCol.enabled = false;
             }
-        else
+        else //removes all colliders when rooms are shifting
         {
             wallUp.enabled = false;
             wallLeft.enabled = false;
@@ -68,48 +67,9 @@ public class RoomShift : MonoBehaviour
             roomCol.enabled = false;
         }
 
-        /*
-
-        if (player.roomShiftFlag && currentRoomCol == Mathf.RoundToInt(roomManager.playerPos.x / roomManager.roomSize) && currentRoomRow == Mathf.RoundToInt(roomManager.playerPos.y / roomManager.roomSize))
-        {
-            if (player.roomShiftStart)
-            {
-                player.cameraMoveFlag = true;
-                player.cameraMoveStart = true;
-                player.roomShiftStart = false;
-                startPos = transform.position;
-                xPos = transform.position.x + (snapMarker.wallSide.x * roomManager.roomSize);
-                yPos = transform.position.y + (snapMarker.wallSide.y * roomManager.roomSize);
-                cam.targetX = xPos;
-                cam.targetY = yPos;
-            }
-
-            timePassed += Time.deltaTime;
-            transformRatio = ExpMove(timePassed);
-            targetPos = new Vector3(xPos, yPos, transform.position.z);
-            transform.position = Vector3.Lerp(startPos, targetPos, transformRatio);
-
-
-
-            if (transformRatio > 1)
-            {
-                player.roomShiftFlag = false;
-                timePassed = 0f;
-                startPos = targetPos;
-                roomManager.roomGrid[currentRoomCol, currentRoomRow] = null;
-                currentRoomCol = Mathf.RoundToInt(transform.position.x / roomManager.roomSize);
-                currentRoomRow = Mathf.RoundToInt(transform.position.y / roomManager.roomSize);
-                roomManager.playerPos.x = xPos;
-                roomManager.playerPos.y = yPos;
-                roomManager.roomGrid[currentRoomCol, currentRoomRow] = this;
-            }
-        }
-    }
-
-    */
-        if (player.roomShiftStart && 
-            currentRoomCol == Mathf.RoundToInt(player.movingRoom.x/ roomManager.roomSize) && 
-            currentRoomRow == Mathf.RoundToInt(player.movingRoom.y / roomManager.roomSize))
+        if (player.roomShiftStart &&
+            currentRoomCol == Mathf.RoundToInt(player.movingRoom.x / roomManager.roomSize) &&
+            currentRoomRow == Mathf.RoundToInt(player.movingRoom.y / roomManager.roomSize)) //runs only in the room the player is in once
         {
             player.cameraMoveFlag = true;
             player.cameraMoveStart = true;
@@ -118,10 +78,13 @@ public class RoomShift : MonoBehaviour
             if (Mathf.RoundToInt(snapMarker.wallSide.x) + currentRoomCol < roomManager.gridSize &&
                 Mathf.RoundToInt(snapMarker.wallSide.y) + currentRoomRow < roomManager.gridSize &&
                 Mathf.RoundToInt(snapMarker.wallSide.x) + currentRoomCol >= 0 &&
-                Mathf.RoundToInt(snapMarker.wallSide.y) + currentRoomRow >= 0)
+                Mathf.RoundToInt(snapMarker.wallSide.y) + currentRoomRow >= 0) //checks to see if the room will not move out of bounds
 
-                if (roomManager.roomGrid[Mathf.RoundToInt(snapMarker.wallSide.x) + currentRoomCol, Mathf.RoundToInt(snapMarker.wallSide.y) + currentRoomRow] == null)
+            {
+
+                if (roomManager.roomGrid[Mathf.RoundToInt(snapMarker.wallSide.x) + currentRoomCol, Mathf.RoundToInt(snapMarker.wallSide.y) + currentRoomRow] == null) //if there is a space for the room to shift into
                 {
+
                     startPos = transform.position;
                     xPos = transform.position.x + (snapMarker.wallSide.x * roomManager.roomSize);
                     yPos = transform.position.y + (snapMarker.wallSide.y * roomManager.roomSize);
@@ -131,23 +94,27 @@ public class RoomShift : MonoBehaviour
                     StartCoroutine(MoveRoom(targetPos));
                 }
 
-                else
+                else //if there isnt a space the room will shake
                 {
+                    StartCoroutine(RoomShake());
                     player.movingRoom.x = player.movingRoom.x + (snapMarker.wallSide.x * roomManager.roomSize);
                     player.movingRoom.y = player.movingRoom.y + (snapMarker.wallSide.y * roomManager.roomSize);
                     player.roomShiftStart = true;
-                    Debug.Log(player.movingRoom);
                 }
 
-            else
+            }
+
+            else //if youre aiming out of bounds, the room will shake
             {
+                player.roomShiftFlag = false;
                 StartCoroutine(RoomShake());
             }
 
         }
-
+    }
     IEnumerator MoveRoom(Vector3 target)
     {
+        roomManager.movingRoom = this;
         while (transformRatio < 1)
         {
             timePassed += Time.deltaTime;
@@ -167,12 +134,11 @@ public class RoomShift : MonoBehaviour
         roomManager.playerPos.x = xPos;
         roomManager.playerPos.y = yPos;
         roomManager.roomGrid[currentRoomCol, currentRoomRow] = this;
-        }
+        
     }
 
     IEnumerator RoomShake()
     {
-        player.roomShiftFlag = false;
         yield return null;
     }
 
